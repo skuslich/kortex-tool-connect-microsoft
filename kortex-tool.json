@@ -2,7 +2,7 @@
   "kortex_tool": 1,
   "id": "connect-microsoft",
   "name": "Connect Microsoft",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "blurb": "One page that walks you through connecting Microsoft 365, one step at a time.",
   "maker": { "name": "Ghost Medical", "contact": "https://ghostmedical.com" },
   "kind": "app",
