@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Connect your Microsoft</title>
+<style>
+  :root { --bg:#e8ecf1; --card:#fff; --ink:#1b2233; --quiet:#586074; --line:#d3d9e3; --blue:#2f5bea; --bluebg:#eaf0ff; --green:#16803c; --greenbg:#e4f5ea; --amber:#8a5200; --amberbg:#fff1d6; --red:#e00000; --shot:#f6f7f9; --shotline:#c3cad6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#12161f; --card:#1c2230; --ink:#eef1f7; --quiet:#a9b2c5; --line:#343d50; --blue:#7f9dff; --bluebg:#222e52; --green:#5fd08a; --greenbg:#173524; --amber:#ffc46b; --amberbg:#3b2c10; --red:#ff5a5a; --shot:#262d3d; --shotline:#4a546a; } }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:0 16px 64px; }
+  header { position:sticky; top:0; z-index:2; background:var(--bg); padding:20px 0 14px; border-bottom:1px solid var(--line); }
+  h1 { font-size:26px; line-height:1.2; margin:0; }
+  .top { display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; }
+  .count { font-weight:700; white-space:nowrap; }
+  .bar { display:flex; gap:5px; margin:12px 0 8px; }
+  .bar i { flex:1; height:14px; border-radius:7px; background:var(--line); }
+  .bar i.done { background:var(--green); } .bar i.now { background:var(--blue); } .bar i.wait { background:var(--amber); }
+  .bar i.gap { margin-left:12px; }
+  .left { margin:0; font-weight:600; }
+  h2 { font-size:18px; margin:26px 0 8px; } h2 small { display:block; font-weight:400; color:var(--quiet); font-size:16px; }
+  ol { list-style:none; margin:0; padding:0; }
+  li.row { display:flex; gap:14px; align-items:center; padding:7px 14px; color:var(--quiet); }
+  .light { flex:none; width:26px; height:26px; border-radius:50%; border:2px solid var(--shotline); display:grid; place-items:center; font-size:15px; font-weight:700; line-height:1; }
+  .done .light { background:var(--green); border-color:var(--green); color:var(--card); }
+  li.now { display:block; background:var(--card); border:3px solid var(--blue); border-radius:14px; padding:18px 20px 20px; margin:8px 0; }
+  li.now.wait { border-color:var(--amber); }
+  .now .head { display:flex; gap:14px; align-items:center; } .now h3 { margin:0; font-size:23px; line-height:1.25; }
+  .now .light { background:var(--blue); border-color:var(--blue); color:var(--card); } .now.wait .light { background:var(--amber); border-color:var(--amber); }
+  p { margin:12px 0; } .note { color:var(--quiet); font-size:16px; } ul.plain { margin:12px 0; padding-left:22px; } ul.plain li { margin:5px 0; }
+  .acts { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+  .btn { font:inherit; font-weight:700; min-height:52px; padding:11px 22px; border-radius:12px; border:2px solid var(--blue); background:var(--card); color:var(--blue); text-decoration:none; cursor:pointer; display:inline-flex; align-items:center; }
+  .btn.main { background:var(--blue); color:var(--card); font-size:20px; } .btn.good { background:var(--green); border-color:var(--green); color:var(--card); }
+  .btn:focus-visible, .link:focus-visible { outline:4px solid var(--ink); outline-offset:3px; }
+  .link { font:inherit; font-size:16px; background:none; border:0; padding:8px 0; color:var(--quiet); text-decoration:underline; cursor:pointer; }
+  .say { background:var(--amberbg); color:var(--amber); border-radius:10px; padding:12px 16px; margin:14px 0 0; font-weight:600; }
+  .stop { display:flex; align-items:center; gap:12px; margin:16px 0 0; font-weight:700; color:var(--green); } .stop::after { content:""; flex:1; border-top:3px dashed var(--green); }
+  .win { background:var(--greenbg); border:3px solid var(--green); border-radius:14px; padding:20px; margin:18px 0 0; } .win h3 { margin:0; font-size:26px; }
+  .clicks { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:12px; margin:16px 0 0; padding:0; list-style:none; }
+  .clicks li { background:var(--shot); border:1px solid var(--shotline); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:12px; } .clicks b { font-size:16px; }
+  .spot { align-self:center; margin:auto; position:relative; border:4px solid var(--red); border-radius:8px; padding:8px 14px; background:var(--card); font-weight:600; font-size:16px; text-align:center; }
+  .talk { width:100%; height:auto; display:block; margin-top:14px; border-radius:10px; background:#fff; }
+  .clock { font-size:56px; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.1; margin:12px 0; }
+  @media (prefers-reduced-motion: no-preference) { .arrow { animation:nudge 1.1s ease-in-out infinite alternate; } @keyframes nudge { from { transform:translateY(34px); } to { transform:translateY(0); } } }
+  footer { margin-top:32px; display:flex; gap:24px; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="top"><h1>Connect your Microsoft</h1><span class="count" id="count"></span></div>
+    <div class="bar" id="bar" role="img"></div>
+    <p class="left" id="left" aria-live="polite"></p>
+  </header>
+  <div id="page"></div>
+  <footer><button class="link" id="back" type="button">Go back one step</button><button class="link" id="again" type="button">Start over</button></footer>
+</main>
+<script>
+/* Holds no company information, no keys and no boxes to type in. It knows which Kortex opened it, and keeps the
+   person's place in this browser only. It reads nothing from Kortex and saves nothing there. */
+(() => {
+  const TOTAL = 8, HALF = 4, WAIT = 30 * 60 * 1000;
+  const h = (tag, props, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props || {})) { if (k === 'on') e.addEventListener('click', v); else if (k === 'text') e.textContent = v; else e.setAttribute(k, v); } e.append(...kids.filter(Boolean)); return e; };
+  const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private window: works, but forgets */ } } };
+  const okay = (u) => { try { const x = new URL(u); return x.protocol === 'https:' || (x.protocol === 'http:' && x.hostname === '127.0.0.1') ? x.origin + x.pathname.replace(/\/+$/, '') : ''; } catch { return ''; } };
+
+  // Which Kortex opened this page
+  const asked = new URLSearchParams(location.search).get('kortex');
+  const kortex = asked ? okay(asked) : (store.get('connect-microsoft:last') || '');
+  if (asked) { if (kortex) store.set('connect-microsoft:last', kortex); history.replaceState(null, '', location.pathname); }
+  const site = kortex ? new URL(kortex).host : '';
+  const KEY = 'connect-microsoft:' + kortex;
+  const fresh = () => ({ talking: false, done: 0, waiting: '', from: 0, paused: false });
+  let s = { ...fresh(), ...(store.get(KEY) || {}) };
+  const go = (change) => { s = { ...s, waiting: '', paused: false, ...change }; store.set(KEY, s); draw(); const n = document.querySelector('.now, .win'); if (n) n.scrollIntoView({ block: 'center' }); };
+  const next = () => go({ done: s.done + 1, ...(s.done + 1 === 6 ? { from: Date.now() } : {}) });
+
+  const CODES = kortex + '/wp-admin/admin.php?page=cortex-client#m365', SETUP = kortex + '/kortex/boards/#setup', CONNECTORS = 'https://claude.ai/new#settings/plugins/yours';
+  const hello = () => 'https://claude.ai/new?q=' + encodeURIComponent(`Help me connect my Microsoft. Use the Kortex connector for ${site} and no other Kortex. I have the "Connect Microsoft" guide page open in another tab, with 8 numbered steps, and I am on step ${s.done + 1}. Start with a friendly hello, before any version numbers or settings. Then show me how to turn on voice, and guide me out loud, one step at a time. Never ask me for a password or a code.`);
+  const tab = (text, href, cls = 'main') => h('a', { class: 'btn ' + cls, href, target: '_blank', rel: 'noopener noreferrer', text });
+  const btn = (text, on, cls = '') => h('button', { class: 'btn ' + cls, type: 'button', on, text });
+  const p = (text, cls = '') => h('p', { class: cls, text });
+  const list = (...t) => h('ul', { class: 'plain' }, ...t.map((x) => h('li', { text: x })));
+  const acts = (...b) => h('div', { class: 'acts' }, ...b);
+
+  function talkPicture() {
+    const NS = 'http://www.w3.org/2000/svg'; const v = (t, a, ...k) => { const e = document.createElementNS(NS, t); for (const [n, x] of Object.entries(a)) e.setAttribute(n, x); e.append(...k); return e; };
+    return v('svg', { class: 'talk', viewBox: '0 0 1600 640', role: 'img', 'aria-label': 'A message box. The round talk button at its bottom right has a red box around it and an arrow pointing at it.' },
+      v('rect', { x: 110, y: 60, width: 1380, height: 300, rx: 44, fill: '#f7f6f2', stroke: '#bbb', 'stroke-width': 4 }), v('rect', { x: 170, y: 125, width: 520, height: 22, rx: 11, fill: '#d5d3cc' }),
+      v('path', { d: 'M190 290h44M212 268v44', stroke: '#999', 'stroke-width': 7, 'stroke-linecap': 'round' }), v('circle', { cx: 1395, cy: 270, r: 54, fill: '#222' }),
+      v('path', { d: 'M1365 260v20M1380 246v48M1395 234v72M1410 250v40M1425 261v18', stroke: '#fff', 'stroke-width': 9, 'stroke-linecap': 'round' }),
+      v('rect', { x: 1312, y: 187, width: 166, height: 166, rx: 10, fill: 'none', stroke: '#e00000', 'stroke-width': 14 }),
+      v('g', { class: 'arrow' }, v('path', { d: 'M1395 530V400', stroke: '#e00000', 'stroke-width': 20 }), v('path', { d: 'M1395 372l-40 54h80z', fill: '#e00000' })));
+  }
+  const click = (n, text, spot) => h('li', {}, h('b', { text: n + '. ' + text }), h('span', { class: 'spot', text: spot }));
+
+  const STEPS = [
+    { name: 'Say okay to what Kortex can see', body: () => [
+      p('While you talk to Kortex, it can read your email, calendar, Teams chats, meetings and files. That is how it catches you up and gets you ready for meetings.'),
+      list('Kortex should ask you before it sends or changes anything.', 'Executives and Kortex administrators at your company may be able to read your Kortex conversations. Ask Kortex who has read yours.'),
+      acts(btn('Okay with me', next, 'main'))] },
+    { name: 'Open Microsoft in Claude', body: () => [
+      p('The blue button opens a new tab. Kortex will tell you each click.'),
+      h('ol', { class: 'clicks' }, click(1, 'Top right', 'Connectors'), click(2, 'Under the search box', 'Find and add more plugins'), click(3, 'Search for', 'Microsoft'), click(4, 'Pick it from the list', 'Microsoft 365'), click(5, 'Click', 'Add')),
+      acts(tab('Open Claude settings', CONNECTORS), btn('I see a Connect button', next))] },
+    { name: 'Sign in to Microsoft', body: () => [
+      h('ol', { class: 'clicks' }, click(1, 'In the Claude tab, click', 'Connect'), click(2, 'Sign in with', 'Your work account')),
+      p('Type your password only in Microsoft\u2019s own window. Never say it out loud or put it in the chat.', 'note'),
+      acts(btn('I\u2019m signed in', next, 'main'), btn('It wants an administrator', () => go({ waiting: 'Waiting on your IT person. Microsoft needs an administrator to approve this. Tell Kortex, and it will help you call them.' })))] },
+    { name: 'Is this your email?', body: () => [
+      p('Ask Kortex: \u201cWhat is my newest email?\u201d'), p('If it is really yours, you are connected.'),
+      acts(btn('Yes, that\u2019s mine', next, 'good'), btn('That\u2019s not mine', () => go({ done: 2, waiting: 'That is the wrong Microsoft account. Tell Kortex. You will disconnect it, then sign in with your work account.' })))] },
+    { name: 'Run the setup', body: () => [
+      p('This half needs the main administrator for your company\u2019s Microsoft. That is often your IT person.'),
+      list('It lets Kortex read Teams chats, meetings and files for the whole company. Kortex then shows each person only what they are allowed to see.', 'Email and calendar stay limited to the people your company picked.', 'It cannot send or change anything.'),
+      acts(tab('Get the file for IT', SETUP), btn('IT has it', () => go({ waiting: 'Waiting on your IT person. They do steps 5 and 6. You can close this page.' })), btn('The setup is finished', next)),
+      p('Are you the administrator? Tell Kortex, and it will do this with you.', 'note')] },
+    { name: 'Paste the codes', body: () => [
+      p('The setup gave you codes. They go into Kortex, not into this page and not into the chat.'),
+      acts(tab('Open the code box', CODES), btn('Kortex says it\u2019s saved', next)),
+      p('The button opens ' + site + '. If that page will not open, tell Kortex. Someone has to give you access.', 'note')] },
+    { name: 'Kortex\u2019s turn. Go do something else.', body: () => [h('div', { class: 'clock', id: 'clock', text: '30:00' }), p('Microsoft needs about 30 minutes to catch up. You have nothing to do. You can close this page and come back.')] },
+    { name: 'Test it', body: () => [
+      p('Click Test Microsoft 365 on the page that opens. Every line should be green.'),
+      p('Teams chats may say it is waiting on Microsoft. That is fine.', 'note'),
+      acts(tab('Open the test', CODES), btn('All green', next, 'good'), btn('Something is red', () => go({ waiting: 'If email or calendar is red, wait an hour and test again. If it says a mailbox is READABLE or INSIDE the limit, stop and call your IT person.' })))] },
+  ];
+
+  function step(i) {
+    const n = i + 1, st = STEPS[i], label = `${n}. ${st.name}`;
+    if (i !== s.done || s.paused) return h('li', { class: 'row' + (i < s.done ? ' done' : '') }, h('span', { class: 'light', 'aria-hidden': 'true', text: i < s.done ? '\u2713' : '' }), h('span', { text: label + (i < s.done ? '' : '') }));
+    return h('li', { class: 'now' + (s.waiting ? ' wait' : ''), 'aria-current': 'step' }, h('div', { class: 'head' }, h('span', { class: 'light', 'aria-hidden': 'true', text: s.waiting ? '\u2026' : '' }), h('h3', { text: label })), s.waiting && h('div', { class: 'say', role: 'status', text: s.waiting }), ...st.body());
+  }
+  function leftWords() {
+    const d = s.done, one = (n) => (n === 1 ? 'One more step' : `${n} more steps`);
+    if (!s.talking) return 'Eight short steps. You can stop halfway.';
+    if (d >= TOTAL) return 'You\u2019re done.';
+    if (s.waiting) return s.waiting.startsWith('Waiting') ? 'Nothing for you to do right now.' : 'Almost. One thing to fix.';
+    if (d < HALF) return `${one(HALF - d)} and you can stop for today.`;
+    if (d === HALF) return 'You can stop here. Kortex already works while you talk.';
+    if (d === 6) return 'Kortex is working. Nothing for you to do.';
+    return `${one(TOTAL - d - (d === 5 ? 1 : 0))} for you, then you\u2019re done.`;
+  }
+  function draw() {
+    const d = s.done, page = document.getElementById('page'), bar = document.getElementById('bar');
+    document.getElementById('count').textContent = `${d} of ${TOTAL} done`; document.getElementById('left').textContent = kortex ? leftWords() : '';
+    document.title = d >= TOTAL ? 'Done: Microsoft is connected' : `${d} of ${TOTAL} done: Connect your Microsoft`;
+    bar.setAttribute('aria-label', `${d} of ${TOTAL} steps done`);
+    bar.replaceChildren(...STEPS.map((_, i) => h('i', { class: (i < d ? 'done' : i === d && s.talking ? (s.waiting ? 'wait' : 'now') : '') + (i === HALF ? ' gap' : '') })));
+    document.querySelector('footer').hidden = !kortex || !s.talking; document.getElementById('back').hidden = d === 0;
+    if (!kortex) return page.replaceChildren(h('div', { class: 'win' }, h('h3', { text: 'Open this from Kortex' }), p('Go to your Kortex dashboard, click Tools, then Connect Microsoft.')));
+    if (!s.talking) return page.replaceChildren(h('ol', { style: 'margin-top:20px' }, h('li', { class: 'now' }, h('div', { class: 'head' }, h('h3', { text: 'First, let Kortex talk you through it' })), p('The blue button opens a chat with the first message already typed. Press Send. Then click the talk button, here:'), talkPicture(), acts(tab('Talk to Kortex', hello()), btn('We\u2019re talking', () => go({ talking: true }), 'good')), h('button', { class: 'link', type: 'button', on: () => go({ talking: true }), text: 'I\u2019d rather read than talk' }))));
+    if (d >= TOTAL) return page.replaceChildren(h('div', { class: 'win' }, h('h3', { text: 'You\u2019re done.' }), p('Ask Kortex: \u201cWhat\u2019s my next meeting, and what do I need for it?\u201d')), h('ol', { style: 'margin-top:18px' }, ...STEPS.map((_, i) => step(i))));
+    const halfway = d === HALF && !s.waiting && h('div', { class: 'win' }, h('h3', { text: s.paused ? 'Saved. See you next time.' : 'Nice. This is a good place to stop.' }), p('Kortex can now read your Microsoft while you two are talking. The rest lets it help when you\u2019re not, and your IT person can do most of it.'), s.paused ? acts(btn('Keep going', () => go({}), 'main')) : acts(btn('Stop for today', () => go({ paused: true }), 'good')));
+    page.replaceChildren(h('h2', { text: 'Part 1' }, h('small', { text: 'Kortex helps while you talk' })), h('ol', {}, ...[0, 1, 2, 3].map(step)), d < HALF ? h('div', { class: 'stop', text: 'Good place to stop' }) : halfway || '', h('h2', { text: 'Part 2' }, h('small', { text: 'Kortex helps even when you\u2019re not talking' })), h('ol', {}, ...[4, 5, 6, 7].map(step)));
+    tick();
+  }
+  function tick() {
+    if (s.done !== 6) return; const left = Math.max(0, s.from + WAIT - Date.now()); if (!left) return go({ done: 7 });
+    const c = document.getElementById('clock'); if (c) c.textContent = `${Math.floor(left / 60000)}:${String(Math.floor(left / 1000) % 60).padStart(2, '0')}`;
+  }
+  document.getElementById('back').addEventListener('click', () => go({ done: Math.max(0, s.done - (s.done === 7 ? 2 : 1)) }));
+  document.getElementById('again').addEventListener('click', () => go(fresh()));
+  setInterval(tick, 1000); draw();
+})();
+</script>
+</body>
+</html>
