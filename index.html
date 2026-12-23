@@ -73,7 +73,7 @@
   if (asked) { if (kortex) store.set('connect-microsoft:last', kortex); history.replaceState(null, '', location.pathname); }
   const site = kortex ? new URL(kortex).host : '';
   const KEY = 'connect-microsoft:' + kortex;
-  const fresh = () => ({ talking: false, done: 0, waiting: '', from: 0, paused: false });
+  const fresh = () => ({ talking: false, done: 0, waiting: '', from: 0, paused: false, staff: false });
   let s = { ...fresh(), ...(store.get(KEY) || {}) };
   const go = (change) => { s = { ...s, waiting: '', paused: false, ...change }; store.set(KEY, s); draw(); const n = document.querySelector('.now, .win'); if (n) n.scrollIntoView({ block: 'center' }); };
   const next = () => go({ done: s.done + 1, ...(s.done + 1 === 6 ? { from: Date.now() } : {}) });
@@ -94,8 +94,8 @@
   const STEPS = [
     { name: 'Say okay to what Kortex can see', body: () => [
       p('While you talk to Kortex, it can read your email, calendar, Teams chats, meetings and files. That is how it catches you up and gets you ready for meetings.'),
-      list('Kortex should ask you before it sends or changes anything.', 'Executives and Kortex administrators at your company may be able to read your Kortex conversations. Ask Kortex who has read yours.'),
-      acts(btn('Okay with me', next, 'main'))] },
+      list(...['Kortex should ask you before it sends or changes anything.', s.staff && 'Kortex is for company business, so keep private matters out of it. Executives and Kortex administrators at your company may be able to read your conversations. Ask Kortex who has read yours.'].filter(Boolean)),
+      s.staff ? acts(btn('Okay with me', next, 'main')) : acts(btn('I\u2019m an executive. Okay with me', next, 'main'), btn('I\u2019m on the team', () => go({ staff: true })))] },
     { name: 'Open Microsoft in Claude', body: () => [
       p('The blue button opens a new tab. Kortex will tell you each click.'),
       h('ol', { class: 'clicks' }, click(1, 'Top right', 'Connectors'), click(2, 'Under the search box', 'Find and add more plugins'), click(3, 'Search for', 'Microsoft'), click(4, 'Pick it from the list', 'Microsoft 365'), click(5, 'Click', 'Add')),
